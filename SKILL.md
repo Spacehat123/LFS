@@ -7,13 +7,13 @@ description: Use when building, configuring, or troubleshooting a Linux From Scr
 
 ## Overview
 
-**Core principle:** Verify every package version, patch, configure flag, and systemd configuration against LFS 13.1-systemd (`LFS-SYSD-BOOK-13.1.pdf`) via the references below or `python3 scripts/lfs_book.py`. Do not guess from memory, do not mix SysVinit LFS conventions into systemd LFS, and do not run plain `pdftotext` without `-layout` (it strips trailing `-` in commands like `g++ -x c++ -`).
+**Core principle:** Verify every package version, patch, configure flag, and systemd configuration against the bundled LFS 13.1-systemd book (`assets/LFS-SYSD-BOOK-13.1.pdf`) via `python3 scripts/lfs_book.py` or the references below. Do not guess from memory, do not mix SysVinit LFS conventions into systemd LFS, and do not run plain `pdftotext` without `-layout` (it strips trailing `-` in commands like `g++ -x c++ -`).
 
 This skill applies exclusively to **LFS 13.1-systemd**; if the user is building SysVinit LFS or a different LFS version, flag the mismatch immediately instead of silently applying 13.1-systemd commands.
 
 ## Routing & Resources
 
-Resolve `scripts/` and `assets/` paths relative to this skill's directory (even when working in `$LFS/sources`). Run `lfs_book.py`, `version-check.sh`, and `check-chroot-env.sh` from the **host**, not inside `chroot` (where the skill directory is unmounted). If `LFS-SYSD-BOOK-13.1.pdf` or `pdftotext` is unavailable, ask the user for the PDF path (`--pdf` / `LFS_BOOK_PDF`) before falling back to the bundled `references/` files.
+Resolve `scripts/` and `assets/` paths relative to this skill's directory (even when working in `$LFS/sources`). Run `lfs_book.py`, `version-check.sh`, and `check-chroot-env.sh` from the **host**, not inside `chroot` (where the skill directory is unmounted). The full book PDF is bundled at `assets/LFS-SYSD-BOOK-13.1.pdf` and auto-detected by `scripts/lfs_book.py`; only fall back to `--pdf` / `LFS_BOOK_PDF` or the bundled `references/` files if `pdftotext` is unavailable or the PDF is missing.
 
 | Need | Read / Run |
 |---|---|
@@ -26,6 +26,7 @@ Resolve `scripts/` and `assets/` paths relative to this skill's directory (even 
 | Ch 4–7 toolchain, `lfs` env & chroot specs | [references/toolchain-and-chroot.md](references/toolchain-and-chroot.md) |
 | Ch 8 package quirks, tests & stripping | [references/chapter8-packages-and-quirks.md](references/chapter8-packages-and-quirks.md) |
 | Ch 9–11 systemd, `fstab`, kernel & GRUB | [references/systemd-config-and-boot.md](references/systemd-config-and-boot.md) |
+| Bundled LFS 13.1-systemd book PDF | [assets/LFS-SYSD-BOOK-13.1.pdf](assets/LFS-SYSD-BOOK-13.1.pdf) (auto-detected by `scripts/lfs_book.py`) |
 | Extract any section verbatim from PDF | `python3 scripts/lfs_book.py --section 8.5` (`--help` for `--toc`, `--pages`, `--search`) |
 | Check host prerequisites | `bash scripts/version-check.sh` |
 | Diagnose chroot / virtual FS mounts | `bash scripts/check-chroot-env.sh --print-mounts` |
