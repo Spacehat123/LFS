@@ -1,0 +1,24 @@
+# Begin /etc/fstab (LFS 13.1-systemd — Section 10.2, pp. 269-270)
+#
+# NOTE: On systemd LFS, do NOT add proc, sysfs, devpts, devtmpfs, or /run.
+# systemd mounts virtual kernel filesystems automatically at boot.
+# systemd also mounts /tmp on tmpfs by default (tmp.mount).
+#
+# Replace <xxx>, <yyy>, <fff>, <zzz> with your actual devices/PARTUUIDs.
+# Use `lsblk -o UUID,PARTUUID,PATH,MOUNTPOINT` to inspect PARTUUIDs.
+# Prefer PARTUUID=<partuuid> (works without initramfs) over /dev/sdX if disk order can change.
+
+# file system    mount-point     type      options                                         dump   fsck
+#                                                                                                 order
+
+/dev/<xxx>       /               <fff>     defaults                                        1      1
+/dev/<yyy>       swap            swap      pri=1                                           0      0
+
+# Optional separate /boot partition (if used, mount /boot before Ch 10.3 kernel install):
+#/dev/<bbb>      /boot           ext4      defaults                                        1      2
+
+# Optional UEFI EFI System Partition (must be FAT, always type vfat; never exfat):
+# Alternative: omit from /etc/fstab and mount manually only when running grub-install.
+#/dev/<zzz>      /boot/efi       vfat      rw,relatime,codepage=437,iocharset=iso8859-1    0      2
+
+# End /etc/fstab

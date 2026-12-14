@@ -1,0 +1,11 @@
+# Workflow 03: Systemd Config, Kernel 7.1.8 & Boot Setup (Chapters 9–11)
+
+Read `references/systemd-config-and-boot.md` for exact systemd config files, kernel symbols, and GRUB commands.
+
+## Checklist
+- [ ] **Step 1 (chroot — Ch 9.2):** Configure `systemd-networkd` (`.network` static or DHCP) and `systemd-resolved` (ensure no stale static `/etc/resolv.conf` if using `systemd-resolved`, or disable `systemd-resolved` if using static DNS). If not using `systemd-networkd`, run `systemctl disable systemd-networkd-wait-online`. Create `/etc/hostname` (short name) and `/etc/hosts` (no `127.0.0.1 localhost` line).
+- [ ] **Step 2 (chroot — Ch 9.5–9.10):** Configure `/etc/adjtime` (only if RTC is localtime), `/etc/vconsole.conf`, `/etc/locale.conf`, `/etc/profile`, `/etc/inputrc`, `/etc/shells`, and any systemd overrides (`tmp.mount`, coredump `MaxUse=`, `logind.conf`). Remember `timedatectl` and `localectl` do **not** work in chroot.
+- [ ] **Step 3 (chroot — Ch 10.2):** Create `/etc/fstab` starting from `assets/fstab.template` (no `proc`/`sysfs`/`devpts`/`/run` lines; use `PARTUUID=` for multi-disk/NVMe; `vfat` with `codepage=437,iocharset=iso8859-1` if mounting ESP).
+- [ ] **Step 4 (chroot — Ch 10.3):** Extract `linux-7.1.8.tar.xz`, run `make mrproper && make defconfig`, copy baseline `.config` if diffing, configure all mandatory systemd/architecture/UEFI/NVMe symbols via `make menuconfig`, and log every change in your host copy of `assets/kernel-notes.md` (stored outside `$LFS`). Run `make && make modules_install`, copy `bzImage` -> `/boot/vmlinuz-7.1.8-lfs-13.1-systemd`, `System.map`, `.config`, and `Documentation`. Never create `/usr/src/linux`.
+- [ ] **Step 5 (chroot — Ch 10.4):** Disable Secure Boot in firmware. Install GRUB (`grub-install /dev/sda --target=i386-pc` for BIOS and/or `grub-install --target=x86_64-efi --removable` with `/boot/efi` mounted for UEFI). Write `/boot/grub/grub.cfg` manually (never run `grub-mkconfig`).
+- [ ] **Step 6 (chroot -> host `root` — Ch 11):** Create `/etc/lfs-release`, `/etc/lsb-release`, `/etc/os-release`; confirm root password and hardware firmware; `logout` of chroot; unmount `$LFS/dev/pts`, `$LFS/dev/shm`, `$LFS/{dev,run,proc,sys}`, any extra partitions, and `$LFS`; reboot.
